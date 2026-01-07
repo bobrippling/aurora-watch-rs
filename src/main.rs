@@ -20,6 +20,11 @@ enum Error {
 fn main() -> Result {
     env_logger::init();
 
+    if std::env::args().count() > 1 {
+        eprintln!("Usage: {}", std::env::args().next().unwrap());
+        std::process::exit(2);
+    }
+
     //v1();
     v2_status()?;
 

@@ -1,0 +1,8 @@
+# Building on Nix
+
+```
+$ nix-shell -p crate2nix
+$ crate2nix generate
+$ nix-env -i -f Cargo.nix -A workspaceMembers.aurora-watch
+# ^ -A allows us to pick out the workspace member and end up with a nice name
+```

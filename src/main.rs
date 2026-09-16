@@ -9,7 +9,12 @@ type Result = std::result::Result<(), Error>;
 
 #[derive(Error, Debug)]
 enum Error {
-    #[error("request failed: {0}")]
+    #[error(
+        "request failed: {inner}",
+        inner = std::error::Error::source(.0)
+            .map(|e| e.to_string())
+            .unwrap_or_else(|| .0.to_string())
+    )]
     Request(#[from] reqwest::Error),
     #[error("deserialisation failed: {0}")]
     Serde(#[from] serde_xml_rs::Error),
